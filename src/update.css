@@ -1,0 +1,303 @@
+.scratch-card {
+  width: min(500px, 88vw);
+  height: min(500px, 88vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 12px solid #a8863d;
+  overflow: hidden;
+  background: #f6edcf;
+  box-shadow:
+    0 0 0 3px #ead68e,
+    0 0 0 8px rgba(112, 26, 39, .96),
+    0 0 42px rgba(226, 190, 105, .48),
+    0 30px 75px rgba(18, 3, 7, .58);
+  animation: royalGlow 3.2s ease-in-out infinite;
+}
+
+.scratch-card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed rgba(255, 244, 194, .82);
+  border-radius: 50%;
+  z-index: 6;
+  pointer-events: none;
+  animation: ornamentSpin 28s linear infinite;
+}
+
+.scratch-reveal {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.78) 0 38%, transparent 39%),
+    repeating-radial-gradient(circle, transparent 0 22px, rgba(177,132,50,.16) 23px 24px),
+    linear-gradient(145deg, #fffaf0, #eee0b7);
+  padding: 14%;
+  gap: 4px;
+}
+
+.scratch-reveal::before,
+.scratch-reveal::after {
+  content: '✦';
+  position: absolute;
+  color: #bd9a4d;
+  font-size: 18px;
+}
+
+.scratch-reveal::before { left: 23%; top: 20%; }
+.scratch-reveal::after { right: 23%; bottom: 20%; }
+.scratch-reveal > p { margin: 0 0 8px; }
+.scratch-reveal h3 { font-size: clamp(18px, 4vw, 28px); margin: 4px 0; }
+.scratch-reveal > strong { font-size: clamp(30px, 7vw, 52px); margin: 8px 0; }
+.scratch-reveal > span { font-size: 15px; }
+.scratch-canvas { border-radius: 50%; }
+.scratch-actions { flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+
+.circular-ornament {
+  position: absolute;
+  z-index: 7;
+  width: 88%;
+  height: 88%;
+  left: 6%;
+  top: 6%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ornament-one {
+  border: 1px dotted rgba(255, 239, 177, .9);
+  animation: ornamentSpin 24s linear infinite;
+}
+
+.ornament-two {
+  inset: 16%;
+  width: 68%;
+  height: 68%;
+  border: 1px solid rgba(255, 239, 177, .38);
+  animation: ornamentSpin 18s linear infinite reverse;
+}
+
+.reveal-alternative {
+  display: block;
+  margin: 0 auto;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: rgba(73, 16, 27, .68);
+  color: #f1d99a;
+}
+
+@keyframes royalGlow {
+  50% { box-shadow: 0 0 0 3px #ead68e, 0 0 0 8px rgba(112,26,39,.96), 0 0 58px rgba(226,190,105,.72), 0 30px 75px rgba(18,3,7,.58); }
+}
+
+@keyframes ornamentSpin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit-gallery {
+  min-height: 900px;
+  height: 100svh;
+  max-height: 980px;
+  position: relative;
+  overflow: hidden;
+  padding: 70px 0 40px;
+  background: radial-gradient(circle at 50% 58%, #68212e 0, #43131c 34%, #21070c 78%);
+  color: #f7eed8;
+  touch-action: pan-y;
+}
+
+.engagement-gallery {
+  background: radial-gradient(circle at 50% 58%, #4d1824 0, #351019 38%, #1d060a 78%);
+}
+
+.orbit-gallery .gallery-heading {
+  position: absolute;
+  z-index: 20;
+  top: 55px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.orbit-gallery .gallery-heading h2 {
+  color: #f7eed8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 62px);
+  margin: 12px 0;
+}
+
+.orbit-gallery .gallery-heading > span {
+  color: #eadba9;
+  font-size: 16px;
+}
+
+.orbit-gallery .orbit-stage {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 520px;
+  margin-top: -260px;
+  transform: none;
+  perspective: 1400px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.orbit-gallery .orbit-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.orbit-gallery .orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 330px;
+  margin-left: -115px;
+  margin-top: -165px;
+  border: 1px solid rgba(224,190,112,.72);
+  border-radius: 18px;
+  padding: 6px;
+  background: rgba(255,248,229,.08);
+  overflow: hidden;
+  box-shadow: 0 28px 55px rgba(13,3,5,.5);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.orbit-gallery .orbit-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.orbit-gallery .orbit-card div {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 30px 12px 12px;
+  color: white;
+  text-align: left;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(transparent, rgba(36,8,12,.92));
+  display: flex;
+  flex-direction: column;
+}
+
+.orbit-gallery .orbit-card small {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #e4c979;
+}
+
+.orbit-gallery .orbit-card strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+}
+
+.orbit-gallery .orbit-card.active {
+  border-color: #f1d58c;
+  box-shadow: 0 32px 75px rgba(13,3,5,.68), 0 0 30px rgba(214,176,92,.18);
+}
+
+.orbit-gallery .orbit-center {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 230px;
+  height: 230px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(220,185,105,.22);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #dcbf7a;
+}
+
+.orbit-gallery .orbit-center span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+}
+
+.orbit-gallery .orbit-center em {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: #f1daa0;
+}
+
+.orbit-gallery .orbit-controls {
+  position: absolute;
+  z-index: 30;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orbit-gallery .orbit-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(223,191,117,.75);
+  border-radius: 50%;
+  background: rgba(45,10,16,.75);
+  color: #ecd696;
+  display: grid;
+  place-items: center;
+}
+
+.orbit-gallery .orbit-controls .orbit-play {
+  width: 54px;
+  height: 54px;
+  background: #9a7040;
+}
+
+@media (max-width: 800px) {
+  .scratch-card {
+    width: min(390px, 88vw);
+    height: min(390px, 88vw);
+  }
+  .scratch-reveal > strong { font-size: 34px; }
+  .scratch-reveal h3 { font-size: 20px; }
+  .scratch-reveal > span { font-size: 12px; }
+  .scratch-actions button { padding: 7px 8px; }
+
+  .orbit-gallery {
+    min-height: 720px;
+    height: 100svh;
+  }
+  .orbit-gallery .gallery-heading { top: 38px; }
+  .orbit-gallery .gallery-heading h2 { font-size: 32px; }
+  .orbit-gallery .gallery-heading > span { font-size: 13px; }
+  .orbit-gallery .orbit-stage { top: 50%; height: 440px; margin-top: -220px; }
+  .orbit-gallery .orbit-card {
+    width: 170px;
+    height: 250px;
+    margin-left: -85px;
+    margin-top: -125px;
+  }
+  .orbit-gallery .orbit-center { width: 180px; height: 180px; }
+  .orbit-gallery .orbit-center em { font-size: 38px; }
+  .orbit-gallery .orbit-controls { bottom: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-card,
+  .scratch-card::before,
+  .circular-ornament {
+    animation: none;
+  }
+  * { scroll-behavior: auto; }
+}

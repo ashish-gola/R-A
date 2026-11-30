@@ -61,5 +61,8 @@ export const engagementPhotos: EngagementPhoto[] = [
   { src: '/photos/eng-7.jpg', category: 'Couple Close-up', caption: 'Closer to forever' },
 ]
 
+export const preWeddingImages = preWeddingPhotos.map(photo => photo.src)
+export const engagementImages = engagementPhotos.map(photo => photo.src)
+
 // Backward-compatible alias for existing imports.
 export const galleryPhotos = preWeddingPhotos
