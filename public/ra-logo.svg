@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="64" fill="#4b151f"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#d7b865" stroke-width="2"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#f2dfa4" stroke-opacity=".55"/>
+  <path d="M25 35h78M25 93h78" stroke="#d7b865" stroke-opacity=".7"/>
+  <text x="64" y="71" text-anchor="middle" fill="#fff5df" font-family="Georgia,serif" font-size="41" letter-spacing="-5">R A</text>
+  <text x="64" y="91" text-anchor="middle" fill="#d7b865" font-family="Georgia,serif" font-size="17">&amp;</text>
+</svg>

@@ -1,6 +1,6 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CalendarDays, ChevronRight, Clock3, Heart, MapPin, Menu, Music2, Pause, X } from 'lucide-react'
+import { CalendarDays, ChevronRight, Clock3, MapPin, Menu, Music2, Pause, X } from 'lucide-react'
 import './App.css'
 import { JourneyGallery, ScratchReveal } from './PremiumFeatures'
 
@@ -32,12 +32,10 @@ function App() {
   const [menuOpen,setMenuOpen]=useState(false)
   const [lightbox,setLightbox]=useState<string|null>(null)
   const [playing,setPlaying]=useState(false)
-  const [submitted,setSubmitted]=useState(false)
   const [countdown,setCountdown]=useState([0,0,0,0])
 
   useEffect(()=>{ const update=()=>{ const diff=new Date('2027-02-22T12:00:00').getTime()-Date.now(); const safe=diff>0?diff:0; setCountdown([Math.floor(safe/86400000),Math.floor(safe/3600000)%24,Math.floor(safe/60000)%60,Math.floor(safe/1000)%60]) }; update(); const timer=window.setInterval(update,1000); return()=>window.clearInterval(timer)},[])
   const scrollTo=(id:string)=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false)}
-  const submit=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();setSubmitted(true)}
 
   return <>
     <AnimatePresence>{!entered&&<motion.div className="opening" initial={{opacity:1}} exit={{opacity:0,transition:{duration:1}}}>
@@ -48,7 +46,7 @@ function App() {
     </motion.div>}</AnimatePresence>
 
     <div className="site-shell">
-      <header className="topbar"><button className="monogram" onClick={()=>scrollTo('home')}>R<span>&</span>A</button><nav className={menuOpen?'nav open':'nav'}><button onClick={()=>scrollTo('story')}>Our Story</button><button onClick={()=>scrollTo('events')}>Celebrations</button><button onClick={()=>scrollTo('family')}>Family</button><button onClick={()=>scrollTo('rsvp')}>RSVP</button></nav><button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button></header>
+      <header className="topbar"><button className="monogram" onClick={()=>scrollTo('home')} aria-label="Rupak and Anshika home"><img src="/ra-logo.svg" alt="R&A"/></button><nav className={menuOpen?'nav open':'nav'}><button onClick={()=>scrollTo('story')}>Our Story</button><button onClick={()=>scrollTo('events')}>Celebrations</button><button onClick={()=>scrollTo('family')}>Family</button></nav><button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button></header>
       <main>
         <section className="hero-section" id="home"><img src={photos.hero} alt="Royal Indian wedding celebration"/><div className="hero-shade"/><div className="hero-copy"><motion.p initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}}>The Wedding Celebration</motion.p><motion.h1 initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} transition={{duration:1}} viewport={{once:true}}>Rupak <span>&</span> Anshika</motion.h1><div className="hero-date"><span/>22 · 02 · 2027<span/></div><p className="hero-tagline">Join us as we begin our forever.</p><div className="hero-actions"><button className="gold-button" onClick={()=>scrollTo('events')}>Explore Wedding</button><button className="outline-button" onClick={()=>navigator.clipboard?.writeText('22 February 2027 — Rupak & Anshika')}>Save the Date</button></div></div><button className="music-button" onClick={()=>setPlaying(!playing)} aria-label={playing?'Pause music':'Play music'}>{playing?<Pause/>:<Music2/>}</button></section>
 
@@ -61,8 +59,6 @@ function App() {
         <section className="events section" id="events"><div className="section-heading"><p>The Wedding Calendar</p><h2>Celebrations of<br/><em>Love & Togetherness</em></h2><Ornament/></div><div className="event-list">{events.map((event,i)=><motion.article className={`event-card ${i%2?'reverse':''}`} key={event[0]} initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}}><div className="event-image"><img src={event[8]} alt={`${event[0]} celebration`}/><span>{String(i+1).padStart(2,'0')}</span></div><div className="event-info" style={{'--event-color':event[9]} as CSSProperties}><p className="event-kicker">{event[1]}</p><h3>{event[0]}</h3><div className="event-meta"><span><CalendarDays/> {event[2]}</span><span><Clock3/> {event[3]}</span></div><p className="event-desc">{event[6]}</p><div className="venue-line"><MapPin/><div><strong>{event[4]}</strong><small>{event[5]}</small></div></div><p className="dress-code">Dress code · {event[7]}</p><a className="directions" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Get Directions <ChevronRight size={16}/></a></div></motion.article>)}</div></section>
 
         <section className="family section" id="family"><div className="family-arch"><img src={photos.wedding} alt="Groom's family celebration"/></div><div className="family-copy"><p>With Love & Blessings From</p><h2>The Gola <em>Family</em></h2><Ornament/><blockquote>“Two families, countless blessings, and one beautiful promise.”</blockquote><div className="family-names"><div><span>Grandparents</span><strong>With our blessings</strong></div><div><span>Parents</span><strong>Names to be added</strong></div><div><span>Family</span><strong>Brothers, sisters & loved ones</strong></div></div></div></section>
-
-        <section className="rsvp section" id="rsvp"><div className="rsvp-card"><div className="rsvp-heading"><p>Your presence means the world</p><h2>Kindly <em>RSVP</em></h2><Ornament/></div>{submitted?<motion.div className="success" initial={{scale:.8,opacity:0}} animate={{scale:1,opacity:1}}><Heart fill="currentColor"/><h3>Thank you!</h3><p>Your response has been lovingly received.</p><button onClick={()=>setSubmitted(false)}>Send another response</button></motion.div>:<form onSubmit={submit}><div className="form-grid"><label>Guest Name<input required name="name" placeholder="Your full name"/></label><label>Family / Group Name<input name="family" placeholder="Family name"/></label><label>Number of Guests<select name="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label><label>Contact Number<input name="phone" type="tel" placeholder="+91"/></label></div><fieldset><legend>Which functions will you attend?</legend><div className="function-options">{events.map(e=><label key={e[0]}><input type="checkbox" name="functions" value={e[0]}/><span>{e[0]}</span></label>)}</div></fieldset><label>Special Message<textarea name="message" rows={3} placeholder="A blessing or special note"/></label><motion.button whileHover={{scale:1.01}} whileTap={{scale:.98}} className="submit-button" type="submit">Confirm Attendance <Heart size={16}/></motion.button></form>}</div></section>
 
         <section className="final-section"><div className="final-pattern"/><motion.div initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><p className="final-quote">“Some journeys are beautiful,<br/>but the journey together is forever.”</p><h2>Rupak Gola <span>❤️</span> Anshika Prajapati</h2><p className="final-copy">We would be honoured to have your presence and blessings<br/>as we begin this beautiful new chapter.</p><div className="final-sign"><small>With Love</small><strong>The Groom’s Family</strong></div><h3>See You at the Wedding!</h3></motion.div></section>
       </main>
