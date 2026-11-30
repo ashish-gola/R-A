@@ -214,7 +214,7 @@ export function JourneyGallery() {
     </div>
 
     <motion.div className="orbit-heading"
-      key={activeTab}
+      key={`heading-${activeTab}`}
       initial={{opacity:0,y:-8,scale:.985}}
       animate={{opacity:1,y:0,scale:1}}
       transition={{duration:.55}}>
@@ -224,10 +224,10 @@ export function JourneyGallery() {
     </motion.div>
 
     <motion.div className="orbit-stage"
-      key={activeTab}
+      key={`stage-${activeTab}`}
       initial={{opacity:0,scale:.94}}
       animate={{opacity:1,scale:1}}
-      transition={{duration:.65,easing:'easeOut'}}
+      transition={{duration:.65,ease:'easeOut'}}
       onPointerDown={(e)=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);beginDrag(e.clientX)}}
       onPointerMove={(e)=>moveDrag(e.clientX)}
       onPointerUp={endDrag}

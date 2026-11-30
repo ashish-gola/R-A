@@ -27,13 +27,13 @@ export type GalleryPhoto = {
 
 // Keep engagement and pre-wedding photographs in separate, independently editable collections.
 export const preWeddingPhotos: GalleryPhoto[] = [
-  { src: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1600&q=88', category: 'Pre-Wedding Highlights', caption: 'The beginning of forever', size: 'tall' },
-  { src: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1400&q=88', category: 'Romantic Moments', caption: 'A thousand little moments', size: 'wide' },
-  { src: 'https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=1400&q=88', category: 'Traditional Looks', caption: 'Tradition, held close', size: 'standard' },
-  { src: 'https://images.unsplash.com/photo-1616422203089-a44c72a5a7db?auto=format&fit=crop&w=1400&q=88', category: 'Outdoor Photoshoot', caption: 'Where the sky met our story', size: 'tall' },
-  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=88', category: 'Candid Moments', caption: 'Laughter in between poses', size: 'standard' },
-  { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=88', category: 'Couple Portraits', caption: 'Two souls, one frame', size: 'wide' },
-  { src: 'https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1400&q=88', category: 'Behind The Scenes', caption: 'The moments before the moments', size: 'standard' },
+  { src: '/photos/pre-01.jpg', category: 'Pre-Wedding Highlights', caption: 'The beginning of forever', size: 'tall' },
+  { src: '/photos/pre-02.jpg', category: 'Romantic Moments', caption: 'A thousand little moments', size: 'wide' },
+  { src: '/photos/pre-03.jpg', category: 'Traditional Looks', caption: 'Tradition, held close', size: 'standard' },
+  { src: '/photos/pre-04.jpg', category: 'Outdoor Photoshoot', caption: 'Where the sky met our story', size: 'tall' },
+  { src: '/photos/pre-05.jpg', category: 'Candid Moments', caption: 'Laughter in between poses', size: 'standard' },
+  { src: '/photos/pre-06.jpg', category: 'Couple Portraits', caption: 'Two souls, one frame', size: 'wide' },
+  { src: '/photos/pre-07.jpg', category: 'Behind The Scenes', caption: 'The moments before the moments', size: 'standard' },
 ]
 
 export type EngagementCategory =
@@ -52,13 +52,13 @@ export type EngagementPhoto = {
 }
 
 export const engagementPhotos: EngagementPhoto[] = [
-  { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=88', category: 'Ring Ceremony', caption: 'The promise begins' },
-  { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=88', category: 'Couple Portrait', caption: 'Our yes, beautifully captured' },
-  { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1600&q=88', category: 'Ring Exchange', caption: 'A ring, a vow, a forever' },
-  { src: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=88', category: 'Family Celebration', caption: 'Blessings all around' },
-  { src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=88', category: 'Candid Moment', caption: 'A little laughter, a lot of love' },
-  { src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1600&q=88', category: 'Stage & Decoration', caption: 'Made magical for our moment' },
-  { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=88', category: 'Couple Close-up', caption: 'Closer to forever' },
+  { src: '/photos/eng-01.jpg', category: 'Ring Ceremony', caption: 'The promise begins' },
+  { src: '/photos/eng-02.jpg', category: 'Couple Portrait', caption: 'Our yes, beautifully captured' },
+  { src: '/photos/eng-03.jpg', category: 'Ring Exchange', caption: 'A ring, a vow, a forever' },
+  { src: '/photos/eng-04.jpg', category: 'Family Celebration', caption: 'Blessings all around' },
+  { src: '/photos/eng-05.jpg', category: 'Candid Moment', caption: 'A little laughter, a lot of love' },
+  { src: '/photos/eng-06.jpg', category: 'Stage & Decoration', caption: 'Made magical for our moment' },
+  { src: '/photos/eng-07.jpg', category: 'Couple Close-up', caption: 'Closer to forever' },
 ]
 
 // Backward-compatible alias for existing imports.
