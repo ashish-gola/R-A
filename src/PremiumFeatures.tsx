@@ -101,7 +101,7 @@ export function ScratchReveal({ onContinue }: { onContinue: () => void }) {
         <div className="scratch-reveal">
           <p>Save The Date</p>
           <strong>{weddingData.date.display}</strong>
-          <h3>{weddingData.couple.groom} <b>â™¥</b> {weddingData.couple.bride}</h3>
+          <h3>{weddingData.couple.groom} <b>♥</b> {weddingData.couple.bride}</h3>
           <span>Two Hearts. One Journey. Forever Together.</span>
           <div className="scratch-actions"><button onClick={addToCalendar}><CalendarDays/> Add to Calendar</button><button onClick={onContinue}>Continue Exploring <ChevronRight/></button></div>
         </div>
