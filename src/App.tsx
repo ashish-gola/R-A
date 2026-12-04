@@ -5,24 +5,25 @@ import './App.css'
 import { JourneyGallery, ScratchReveal } from './PremiumFeatures'
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1800&q=88',
+  hero: '/photos/Hero.jpeg',
   story1: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85',
   story2: 'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1000&q=85',
   story3: 'https://images.unsplash.com/photo-1583939411023-14783179e581?auto=format&fit=crop&w=1000&q=85',
   story4: 'https://images.unsplash.com/photo-1616422203089-a44c72a5a7db?auto=format&fit=crop&w=1000&q=85',
-  haldi: 'https://images.unsplash.com/photo-1597157589876-c2ee20f6c185?auto=format&fit=crop&w=1000&q=85',
-  mehndi: 'https://images.unsplash.com/photo-1610173826608-ae8e4e9c0e1b?auto=format&fit=crop&w=1000&q=85',
-  tilak: 'https://images.unsplash.com/photo-1604604436896-6b1e3a1bd8e4?auto=format&fit=crop&w=1000&q=85',
+  haldi: '/photos/Haldi.jpeg',
+  mehndi: '/photos/Mehndi.jpeg',
+  tilak: '/photos/Tilak.jpeg',
   sangeet: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85',
-  wedding: 'https://images.unsplash.com/photo-1594749788379-e65f3c3d5a9f?auto=format&fit=crop&w=1500&q=88',
+  wedding: '/photos/Wedding.jpeg',
+  Family: '/photos/Family.jpeg',
 }
 
 const homeMapUrl = 'https://maps.app.goo.gl/RxajJnofgRNoT1oy6'
 const weddingMapUrl = 'https://maps.app.goo.gl/S3wpgXMkGzJQrAAz6'
 
 const events = [
-  ['Haldi', 'Yellow Sunshine & Marigold Dreams', '20 February 2027', '3:00 PM', 'MY HOME', 'Family home', 'A joyful morning wrapped in turmeric, marigolds and family warmth.', 'Yellow & ivory', photos.haldi, '#d5a21d', homeMapUrl],
-  ['Mehndi', 'Mehndi, Music & Memories', '20 February 2027', '8:00 PM', 'MY HOME', 'Family home', 'Intricate henna, emerald elegance and melodies for every heart.', 'Emerald & festive', photos.mehndi, '#315c49', homeMapUrl],
+  ['Haldi', 'Yellow Sunshine & Marigold Dreams', '20 February 2027', '3:00 PM', 'MY HOME', 'Family home', 'A joyful morning wrapped in turmeric, marigolds and family warmth.', 'Yellow', photos.haldi, '#d5a21d', homeMapUrl],
+  ['Mehndi', 'Mehndi, Music & Memories', '20 February 2027', '8:00 PM', 'MY HOME', 'Family home', 'Intricate henna, emerald elegance and melodies for every heart.', 'Green', photos.mehndi, '#315c49', homeMapUrl],
   ['Tilak', 'Shubh Tilak & Family Blessings', '21 February 2027', '1:00 PM', 'MY HOME', 'Family home', 'A timeless ceremony where traditions and blessings unite families.', 'Traditional royal', photos.tilak, '#9b2d36', homeMapUrl],
   ['Sangeet Night', 'Dance, Music & Celebration', '21 February 2027', '8:00 PM', 'MY HOME', 'Family home', 'An exuberant night of music, dance and unforgettable stories.', 'Cocktail glam', photos.sangeet, '#b68a2f', homeMapUrl],
   ['Wedding Ceremony', 'The Royal Wedding Celebration', '22 February 2027', 'Time to be confirmed', 'Shiv Swaroop Banquet Hall and Lawn', 'Wedding venue', 'With sacred vows and beloved blessings, we begin our forever.', 'Indian formal', photos.wedding, '#7c1d2d', weddingMapUrl],
@@ -61,7 +62,7 @@ function App() {
 
         <section className="events section" id="events"><div className="section-heading"><p>The Wedding Calendar</p><h2>Celebrations of<br/><em>Love & Togetherness</em></h2><Ornament/></div><div className="event-list">{events.map((event,i)=><motion.article className={`event-card ${i%2?'reverse':''}`} key={event[0]} initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}}><div className="event-image"><img src={event[8]} alt={`${event[0]} celebration`}/><span>{String(i+1).padStart(2,'0')}</span></div><div className="event-info" style={{'--event-color':event[9]} as CSSProperties}><p className="event-kicker">{event[1]}</p><h3>{event[0]}</h3><div className="event-meta"><span><CalendarDays/> {event[2]}</span><span><Clock3/> {event[3]}</span></div><p className="event-desc">{event[6]}</p><div className="venue-line"><a className="venue-map-link" href={event[10]} target="_blank" rel="noreferrer" aria-label={`Open map to ${event[4]}`}><MapPin/></a><div><strong>{event[4]}</strong><small>{event[5]}</small></div></div><p className="dress-code">Dress code · {event[7]}</p><a className="directions" href={event[10]} target="_blank" rel="noreferrer">Get Directions <ChevronRight size={16}/></a></div></motion.article>)}</div></section>
 
-        <section className="family section" id="family"><div className="family-arch"><img src={photos.wedding} alt="Family wedding celebration"/></div><div className="family-copy"><p>With Love & Blessings From</p><h2>Our <em>Families</em></h2><Ornament/><blockquote>“Two families, countless blessings, and one beautiful promise.”</blockquote><div className="family-names"><div><span>Grandparents</span><strong>With our blessings</strong></div><div><span>Parents</span><strong>Names to be added</strong></div><div><span>Family</span><strong>Brothers, sisters & loved ones</strong></div></div></div></section>
+        <section className="family section" id="family"><div className="family-arch"><img src={photos.Family} alt="Family wedding celebration"/></div><div className="family-copy"><p>With Love & Blessings From</p><h2>Our <em>Families</em></h2><Ornament/><blockquote>“Two families, countless blessings, and one beautiful promise.”</blockquote><div className="family-names"><div><span>Grandparents</span><strong>With our blessings</strong></div><div><span>Parents</span><strong>Names to be added</strong></div><div><span>Family</span><strong>Brothers, sisters & loved ones</strong></div></div></div></section>
 
         <section className="final-section"><div className="final-pattern"/><motion.div initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}}><p className="final-quote">“Some journeys are beautiful,<br/>but the journey together is forever.”</p><h2>Rupak <span>❤️</span> Anshika</h2><p className="final-copy">We would be honoured to have your presence and blessings<br/>as we begin this beautiful new chapter.</p><div className="final-sign"><small>With Love</small><strong>The Groom’s Family</strong></div><h3>See You at the Wedding!</h3></motion.div></section>
       </main>

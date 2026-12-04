@@ -10,13 +10,13 @@ export const weddingData = {
 }
 
 export type GalleryCategory =
-  | 'Pre-Wedding Highlights'
+  | 'Bike Moments'
   | 'Romantic Moments'
   | 'Traditional Looks'
-  | 'Outdoor Photoshoot'
+  | 'Behind The Scenes'
   | 'Candid Moments'
   | 'Couple Portraits'
-  | 'Behind The Scenes'
+  | 'Outdoor Photoshoot'
 
 export type GalleryPhoto = {
   src: string
@@ -27,22 +27,22 @@ export type GalleryPhoto = {
 
 // Keep engagement and pre-wedding photographs in separate, independently editable collections.
 export const preWeddingPhotos: GalleryPhoto[] = [
-  { src: '/photos/pre-01.jpg', category: 'Pre-Wedding Highlights', caption: 'The beginning of forever', size: 'tall' },
-  { src: '/photos/pre-2.jpg', category: 'Romantic Moments', caption: 'A thousand little moments', size: 'wide' },
-  { src: '/photos/pre-3.jpg', category: 'Traditional Looks', caption: 'Tradition, held close', size: 'standard' },
-  { src: '/photos/pre-04.jpg', category: 'Outdoor Photoshoot', caption: 'Where the sky met our story', size: 'tall' },
-  { src: '/photos/pre-5.jpg', category: 'Candid Moments', caption: 'Laughter in between poses', size: 'standard' },
-  { src: '/photos/pre-6.jpg', category: 'Couple Portraits', caption: 'Two souls, one frame', size: 'wide' },
-  { src: '/photos/pre-7.jpg', category: 'Behind The Scenes', caption: 'The moments before the moments', size: 'standard' },
+  { src: '/photos/pre-01.jpeg', category: 'Bike Moments', caption: 'The beginning of forever', size: 'tall' },
+  { src: '/photos/pre-2.jpeg', category: 'Romantic Moments', caption: 'A thousand little moments', size: 'wide' },
+  { src: '/photos/pre-3.jpeg', category: 'Traditional Looks', caption: 'Tradition, held close', size: 'standard' },
+  { src: '/photos/pre-04.jpeg', category: 'Behind The Scenes', caption: 'Where the sky met our story', size: 'tall' },
+  { src: '/photos/pre-5.jpeg', category: 'Candid Moments', caption: 'Laughter in between poses', size: 'standard' },
+  { src: '/photos/pre-6.jpeg', category: 'Couple Portraits', caption: 'Two souls, one frame', size: 'wide' },
+  { src: '/photos/pre-7.jpeg', category: 'Outdoor Photoshoot', caption: 'The moments before the moments', size: 'standard' },
 ]
 
 export type EngagementCategory =
   | 'Ring Ceremony'
   | 'Couple Portrait'
   | 'Ring Exchange'
-  | 'Family Celebration'
+  | 'Couple frame'
   | 'Candid Moment'
-  | 'Stage & Decoration'
+  | 'Happy Moments'
   | 'Couple Close-up'
 
 export type EngagementPhoto = {
@@ -52,13 +52,13 @@ export type EngagementPhoto = {
 }
 
 export const engagementPhotos: EngagementPhoto[] = [
-  { src: '/photos/eng-01.jpg', category: 'Ring Ceremony', caption: 'The promise begins' },
-  { src: '/photos/eng-2.jpg', category: 'Couple Portrait', caption: 'Our yes, beautifully captured' },
-  { src: '/photos/eng-3.jpg', category: 'Ring Exchange', caption: 'A ring, a vow, a forever' },
-  { src: '/photos/eng-4.jpg', category: 'Family Celebration', caption: 'Blessings all around' },
-  { src: '/photos/eng-5.jpg', category: 'Candid Moment', caption: 'A little laughter, a lot of love' },
-  { src: '/photos/eng-6.jpg', category: 'Stage & Decoration', caption: 'Made magical for our moment' },
-  { src: '/photos/eng-7.jpg', category: 'Couple Close-up', caption: 'Closer to forever' },
+  { src: '/photos/eng-01.jpeg', category: 'Ring Ceremony', caption: 'The promise begins' },
+  { src: '/photos/eng-2.jpeg', category: 'Couple Portrait', caption: 'Our yes, beautifully captured' },
+  { src: '/photos/eng-3.jpeg', category: 'Ring Exchange', caption: 'A ring, a vow, a forever' },
+  { src: '/photos/eng-4.jpeg', category: 'Couple frame', caption: 'Blessings all around' },
+  { src: '/photos/eng-5.jpeg', category: 'Candid Moment', caption: 'A little laughter, a lot of love' },
+  { src: '/photos/eng-6.jpeg', category: 'Happy Moments', caption: 'Made magical for our moment' },
+  { src: '/photos/eng-7.jpeg', category: 'Couple Close-up', caption: 'Closer to forever' },
 ]
 
 export const preWeddingImages = preWeddingPhotos.map(photo => photo.src)
