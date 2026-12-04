@@ -347,3 +347,28 @@
     height: min(36vh, 300px);
   }
 }
+
+.site-footer {
+  padding: 28px 20px;
+  background: #26070c;
+  color: #f8f1df;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 0 8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+}
+
+.site-footer p span {
+  color: #ddb96b;
+  padding: 0 8px;
+}
+
+.site-footer small {
+  color: #d1b66f;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
